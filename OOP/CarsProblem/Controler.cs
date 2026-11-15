@@ -39,12 +39,13 @@ public static class Controler
             return -1;
         }
     }
-    public static void Input(ref int num)
+    public static void Input(ref int num, string message)
     {
         string input;
         int temp = 0;
         while (true)
         {
+            System.Console.WriteLine(message);
             input = Console.ReadLine();
             if (input == null)
             {
@@ -60,7 +61,7 @@ public static class Controler
         num = temp;
 
     }
-    public static int[] ObjectEntry(int interations)
+    public static int[] ObjectEntry(int interations, string message)
     {
         int temp;
         int checksum = 0;
@@ -68,6 +69,8 @@ public static class Controler
         int[] result;
         List<int> added = new List<int>();
         string input;
+        if(interations == 1)
+            interations += 1;
         while (true)
         {
             check = new int[interations];
@@ -77,6 +80,7 @@ public static class Controler
             }
             result = new int[interations];
             added = new List<int>();
+            System.Console.WriteLine(message);
             input = Console.ReadLine();
             List<string> strings = input.Split(" ").ToList();
             if (strings.Count() != interations)
@@ -112,6 +116,7 @@ public static class Controler
             }
         }
         System.Console.WriteLine("Press key to continue...");
+        Console.ReadKey();
         return result;
     }
 }
